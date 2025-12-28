@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/fastapi_tutorial
+      - /fastapi_tutorial/.venv
+    command: uv run fastapi dev ./app/main.py --host 0.0.0.0 --port 8000
