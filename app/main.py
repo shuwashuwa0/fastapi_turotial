@@ -1,8 +1,14 @@
+from contextlib import asynccontextmanager
 from fastapi import FastAPI
+from .api import ping
+from .database import create_db_and_tables
 
-app = FastAPI()
 
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    await create_db_and_tables()
+    yield
 
-@app.get('/')
-async def root():
-    return {"message": "Hello World"}
+app = FastAPI(lifespan=lifespan)
+
+app.include_router(ping.router)
