@@ -2,10 +2,9 @@ from sqlalchemy.ext.asyncio import create_async_engine
 from sqlmodel import SQLModel
 from sqlmodel.ext.asyncio.session import AsyncSession
 from . import models
+from .config import settings
 
-DATABASE_URL = "mysql+aiomysql://www:i5n2w3b4@db:3306/fastapi_db"
-
-engine = create_async_engine(DATABASE_URL, echo=True)
+engine = create_async_engine(settings.DATABASE_URL, echo=True)
 
 async def create_db_and_tables():
     async with engine.begin() as conn:
