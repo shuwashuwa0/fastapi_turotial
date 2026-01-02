@@ -20,7 +20,9 @@ async def create_user(user: User, session: AsyncSession = Depends(get_session)):
 @router.put("/users/{user_id}", response_model=User)
 async def update_user(user_id: int, user_in: UserUpdate, session: AsyncSession = Depends(get_session)):
     updated_user = await crud_user.update_user(session, user_id, user_in.model_dump(exclude_unset=True))
+    print(f"DEBUG: update_user called with id {user_id}") # これを追加
     if not updated_user:
+        print("DEBUG: User not found branch executed") # これを追加
         raise HTTPException(status_code=404, detail="User not found")
     return updated_user
 

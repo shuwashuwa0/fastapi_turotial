@@ -21,6 +21,7 @@ services:
       MYSQL_PASSWORD: i5n2w3b4
     volumes:
       - mysql_data:/var/lib/mysql
+      - ./docker/mysql/initdb.d:/docker-entrypoint-initdb.d
 
 volumes:
   mysql_data:

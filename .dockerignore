@@ -22,3 +22,6 @@ wheels/
 # Docker
 Dockerfile
 compose.yaml
+
+# Coverage
+.coverage
