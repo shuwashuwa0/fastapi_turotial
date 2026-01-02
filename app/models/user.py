@@ -7,3 +7,8 @@ class User(SQLModel, table=True):
     name: str
     email: str
     password: str
+
+class UserUpdate(SQLModel):
+    name: str | None = None
+    email: str | None = None
+    password: str | None = None

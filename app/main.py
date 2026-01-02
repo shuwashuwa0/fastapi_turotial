@@ -1,7 +1,6 @@
-from contextlib import asynccontextmanager
 from fastapi import FastAPI
-from .api import ping
+from .api import api
 
 app = FastAPI()
 
-app.include_router(ping.router)
+app.include_router(api.api_router)
